@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    <h2>Barcha topilgan maqolalar</h2>
+    {% for a in articles %}
+        <div>
+            <img src={{ a.cover.url }} />
+            <p>{{ a.title }}</p>
+        </div>
+    {% empty %}
+        <p>Natija topilmadi </p>
+    {% endfor %}
+
+</body>
+</html>

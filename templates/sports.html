@@ -1,0 +1,49 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<div class="main-news">
+  <div class="container-fluid">
+    <h2><i class="fas fa-align-justify"></i> Barcha Sport Xabarlari</h2>
+
+    <div class="row">
+      {% for n in page_obj %}
+      <div class="col-md-6">
+        <div class="tn-img">
+          <img src="{{ n.cover.url }}" />
+          <div class="tn-content">
+            <div class="tn-content-inner">
+              <a class="tn-date" href="{% url 'detail' n.slug %}"
+                ><i class="far fa-clock"></i>{{ n.created_at }}</a
+              >
+              <a class="tn-title" href="{% url 'detail' n.slug %}"
+                >{{ n.title }}</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div style="margin:30px 0; text-align: center;">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}">Oldingi</a>
+      {% endif %}
+      <span style="margin: 0 10px;">
+        {{ page_obj.number }} / {{page_obj.paginator.num_pages }}
+      </span>
+
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}">Keyingi</a>
+      {% endif %}
+
+
+
+    </div>
+
+
+
+
+  </div>
+</div>
+
+{% endblock content %}
